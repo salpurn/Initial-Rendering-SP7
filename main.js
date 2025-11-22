@@ -8,7 +8,6 @@ function main(){
         return;
     }
 
-    // Ensure helper functions are available (loaded from helper.js)
     if (typeof perspective !== "function" || typeof translation !== "function" ||
         typeof rotateY !== "function" || typeof multiplyMatrix !== "function") {
         console.error("Matrix helpers not found. Make sure helper.js is loaded.");
@@ -29,7 +28,6 @@ function main(){
         return shader;
     }
 
-    // --- Buffer Setup ---
     var vertexBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
@@ -42,7 +40,6 @@ function main(){
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
 
-    // --- Shaders ---
     var vertexShaderCode = document.getElementById("vertexShaderCode").text;
 
     var vertexShader = compileShader(vertexShaderCode, gl.VERTEX_SHADER);
@@ -74,7 +71,6 @@ function main(){
     gl.clearDepth(1.0);
     gl.depthFunc(gl.LEQUAL);
 
-    // --- Attributes ---
     gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
     var aPos = gl.getAttribLocation(program, "aPosition");
     if (aPos === -1) {
@@ -93,14 +89,11 @@ function main(){
     gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, 0, 0);
     gl.enableVertexAttribArray(aColor);
 
-    // --- Matrix Uniform ---
     var uFormMatrix = gl.getUniformLocation(program, 'uFormMatrix');
     if (!uFormMatrix) {
         console.error("Uniform uFormMatrix not found.");
         return;
     }
-
-    var angle = 0;
 
     var aspect = canvas.width / canvas.height;
     var projMatrix = perspective(Math.PI / 4, aspect, 0.1, 100.0);
